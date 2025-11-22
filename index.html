@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>جاري التحويل...</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(140deg, #C8B6FF, #B9FBC0);
+    margin: 0; 
+    padding: 0;
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* زر القائمة */
+  .sidebar-toggle {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background-color: #8A7FFF;
+    border: none;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    z-index: 1001;
+  }
+  .sidebar-toggle:hover {
+    background-color: #6A5CF7;
+  }
+
+  /* القائمة الجانبية */
+  .sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    background-color: #7F67FF;
+    overflow-x: hidden;
+    transition: 0.3s;
+    padding-top: 60px;
+  }
+  .sidebar a {
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 18px;
+    color: white;
+    display: block;
+    transition: 0.2s;
+  }
+  .sidebar a:hover {
+    background-color: #6A5CF7;
+  }
+  .sidebar .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* زر الترجمة */
+  .lang-switcher {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1002;
+  }
+  .lang-switcher button {
+    background-color: #8A7FFF;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 8px;
+  }
+  .lang-switcher button:hover {
+    background-color: #6A5CF7;
+  }
+
+  /* المحتوى المركزي */
+  .content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    direction: rtl;
+    text-align: center;
+    font-size: 1.5rem;
+    color: #5a3ea0;
+    margin-top: 60px; /* لتحت زر القائمة */
+  }
+</style>
+</head>
+<body>
+
+<!-- زر القائمة -->
+<button class="sidebar-toggle" aria-label="فتح القائمة">&#9776;</button>
+
+<!-- القائمة الجانبية -->
+<div class="sidebar" id="sidebar" aria-label="القائمة الجانبية">
+  <a href="javascript:void(0)" class="close-btn" aria-label="إغلاق القائمة">&times;</a>
+
+  <a href="splash.html">الشاشة الرئيسية</a>
+  <a href="login.html">تسجيل الدخول</a>
+  <a href="register.html">التسجيل</a>
+  <a href="about.html">حول التطبيق</a>
+  <a href="home.html">الرئيسية</a>
+  <a href="profile.html">الملف الشخصي</a>
+  <a href="categories.html">التصنيفات</a>
+  <a href="all-recipes.html">جميع الوصفات</a>
+  <a href="calorie-tracker.html">تتبع السعرات الحرارية</a>
+  <a href="add-ingredient.html">إضافة مكون</a>
+  <a href="category-recipes.html">وصفات التصنيف</a>
+  <a href="recipe-details.html">تفاصيل الوصفة</a>
+  <a href="search.html">بحث</a>
+  <a href="shopping-list.html">قائمة التسوق</a>
+  <a href="health-goals.html">الأهداف الصحية</a>
+  <a href="settings.html">الإعدادات</a>
+</div>
+
+<!-- زر الترجمة -->
+<div class="lang-switcher" id="lang-switcher" role="navigation" aria-label="تبديل اللغة">
+  <button id="lang-ar" aria-pressed="true">العربية</button>
+  <button id="lang-en" aria-pressed="false">English</button>
+</div>
+
+<div class="content" role="main" tabindex="0">
+  <div>
+    <p>جاري الانتقال إلى شاشة البداية...</p>
+    <p>يرجى الانتظار</p>
+  </div>
+</div>
+
+<script>
+  // القائمة الجانبية
+  const sidebar = document.getElementById('sidebar');
+  const openBtn = document.querySelector('.sidebar-toggle');
+  const closeBtn = sidebar.querySelector('.close-btn');
+
+  openBtn.addEventListener('click', () => {
+    sidebar.style.width = '250px';
+  });
+
+  closeBtn.addEventListener('click', () => {
+    sidebar.style.width = '0';
+  });
+
+  window.addEventListener('click', (e) => {
+    if (!sidebar.contains(e.target) && e.target !== openBtn) {
+      sidebar.style.width = '0';
+    }
+  });
+
+  // التبديل بين اللغات (نفس الفكرة فقط بتبديل النصوص لو تحب تضيف ترجمة للصفحة)
+  const langArBtn = document.getElementById('lang-ar');
+  const langEnBtn = document.getElementById('lang-en');
+
+  function translatePage(lang) {
+    if (lang === 'ar') {
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
+      langArBtn.setAttribute('aria-pressed', 'true');
+      langEnBtn.setAttribute('aria-pressed', 'false');
+      document.querySelector('.content div p:first-child').textContent = 'جاري الانتقال إلى شاشة البداية...';
+      document.querySelector('.content div p:last-child').textContent = 'يرجى الانتظار';
+    } else {
+      document.documentElement.lang = 'en';
+      document.documentElement.dir = 'ltr';
+      langArBtn.setAttribute('aria-pressed', 'false');
+      langEnBtn.setAttribute('aria-pressed', 'true');
+      document.querySelector('.content div p:first-child').textContent = 'Redirecting to splash screen...';
+      document.querySelector('.content div p:last-child').textContent = 'Please wait';
+    }
+  }
+
+  langArBtn.addEventListener('click', () => translatePage('ar'));
+  langEnBtn.addEventListener('click', () => translatePage('en'));
+
+  // الافتراضي عربي
+  translatePage('ar');
+
+  // تحويل بعد 3 ثواني
+  setTimeout(() => {
+    window.location.href = "splash.html";
+  }, 3000);
+</script>
+
+</body>
+</html>
